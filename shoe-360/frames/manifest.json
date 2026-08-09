@@ -1,0 +1,21 @@
+{
+  "name": "Eclipse One 360",
+  "source": "placeholder",
+  "cols": 36,
+  "rows": 7,
+  "azimuthStep": 10.0,
+  "elevations": [
+    45,
+    30,
+    15,
+    0,
+    -15,
+    -30,
+    -45
+  ],
+  "pitchDeg": 35.0,
+  "frameSize": 720,
+  "equatorRow": 3,
+  "pattern": "frame_r{row}_c{col}.png",
+  "colPad": 2
+}

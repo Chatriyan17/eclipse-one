@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Kicks | Eclipse one</title>
+  <meta name="description" content="Meet Eclipse One: the premium home assistant that brings subtle intelligence, soft-actuator dynamics, and seamless assistance into your life.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Google Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined:wght@300">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="script.js?v=8" defer></script>
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loader-overlay" class="loader-overlay">
+    <!-- Frame Canvas Wrapper -->
+    <div class="canvas-wrapper">
+      <canvas id="animation-canvas" class="animation-canvas"></canvas>
+      <div class="canvas-shadow-overlay"></div>
+    </div>
+
+    <!-- Initial Spinner & Progress -->
+    <div id="progress-container" class="progress-container">
+      <div class="eclipse-loader-wrapper">
+        <svg class="progress-ring" width="80" height="80">
+          <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.1)" stroke-width="3" fill="transparent" r="36" cx="40" cy="40"/>
+          <circle id="progress-ring-circle" class="progress-ring-bar" stroke="#FF5500" stroke-width="3" stroke-linecap="round" fill="transparent" r="36" cx="40" cy="40"/>
+        </svg>
+        <div id="progress-percentage" class="progress-percentage">0%</div>
+      </div>
+      <div class="brand-title">ECLIPSE ONE</div>
+      <div id="progress-text" class="progress-text">INITIALIZING SYSTEMS... 0%</div>
+    </div>
+
+    <!-- Scroll Overlay (Hidden until loaded) -->
+    <div id="ribbon-overlay" class="ribbon-overlay hidden">
+      <!-- Floating Instructions -->
+      <div class="drag-instruction">
+        <span class="pulse-text">SCROLL OR SWIPE UP TO UNBOX</span>
+        <div class="scroll-indicator">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <div class="arrow-down-bounce">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE CONTENT (Initially Hidden) -->
+  <div id="main-content" class="main-content hidden">
+    <!-- Header Logo -->
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo-bar">
+          <a href="#" class="logo-link">
+            <img src="nk-logo.png?v=2" alt="NK Logo" class="nk-logo">
+            <span class="logo-brand-text">Eclipse One</span>
+          </a>
+        </div>
+
+        <div class="nav-right">
+          <div class="stock-pill">
+            <span class="status-dot"></span>
+            <span class="stock-count">255 / 500 left</span>
+          </div>
+          <button class="nav-reserve-btn" id="nav-reserve-btn">RESERVE</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fixed Interactive Product Viewer -->
+    <div id="product-viewer" class="product-viewer state-centered">
+      <div class="product-3d-card" id="product-3d-card">
+        <!-- Floating Spec Tags (shown in docked state) -->
+        <div class="floating-tag tag-weight">
+          <div class="tag-title">LIMITED EDITION</div>
+          <div class="tag-val">01 / 500</div>
+        </div>
+        <div class="floating-tag tag-energy">
+          <div class="tag-title">DESIGN TYPE</div>
+          <div class="tag-val">Eclipse One</div>
+        </div>
+
+        <img id="sneaker-image-3d" src="Hero section/Left to right/frame_000000.png?v=2" alt="Eclipse One Sneaker" class="sneaker-image-3d">
+        <img id="sneaker-image-3d-exploded" src="Section 2 animation/shoe4_exploded_transparent_frames/frame_000000.png?v=2" alt="Eclipse One Exploded" class="sneaker-image-3d" style="opacity: 0;">
+        <div class="sneaker-shadow-3d"></div>
+      </div>
+    </div>
+
+    <!-- Section 1: Hero -->
+    <main class="hero-section" id="home">
+      <!-- Glow background effects inside section -->
+      <div class="hero-background-effects">
+        <div class="glow-orb glow-warm"></div>
+        <div class="glow-orb glow-deep"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      
+      <div class="hero-bg-text">ECLIPSE ONE</div>
+      
+      <!-- Stock Ring Widget -->
+      <div class="stock-ring-widget" id="stock-ring-widget">
+        <div class="ring-wrapper">
+          <svg class="ring-svg" viewBox="0 0 210 210" width="210" height="210">
+            <!-- Track -->
+            <circle class="ring-track" cx="105" cy="105" r="88"
+              fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="7"/>
+            <!-- Progress arc: 255/500 = 51%. Recomputed from the count in script.js. -->
+            <circle class="ring-fill" cx="105" cy="105" r="88"
+              fill="none" stroke="#FF5500" stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray="552.9" stroke-dashoffset="270.9"
+              transform="rotate(-90 105 105)"/>
+          </svg>
+          <div class="ring-center">
+            <!-- Shoe icon -->
+            <svg class="ring-shoe-icon" viewBox="0 0 512 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M480 160C495 140 510 100 510 80C510 50 495 30 470 30C450 30 430 45 420 70L380 40C370 20 350 10 330 10C300 10 280 30 270 60L200 50C180 50 160 60 150 80L80 100C50 110 20 140 10 180L0 280C0 300 10 320 30 320H480C500 320 512 310 512 295V280C512 220 500 190 480 160Z" fill="white" opacity="0.7"/>
+              <g opacity="0.85">
+                <rect x="130" y="160" width="60" height="120" rx="8" transform="rotate(-25 160 220)" fill="white"/>
+                <rect x="200" y="155" width="60" height="120" rx="8" transform="rotate(-25 230 215)" fill="white"/>
+              </g>
+            </svg>
+            <div class="ring-number">255</div>
+            <div class="ring-sublabel">OF 500 LEFT</div>
+          </div>
+        </div>
+        <!-- Closes pill -->
+        <div class="ring-closes-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="ring-closes-label">CLOSES</span>
+          <span class="ring-closes-time" id="ring-countdown">04:09:38</span>
+        </div>
+      </div>
+      
+      <!-- Cues below the shoe -->
+      <div class="hero-cues">
+        <div class="scroll-cue">
+          <span class="pulse-text">SCROLL DOWN</span>
+          <div class="arrow-down-bounce">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Section 2: Every Angle (Scroll track) -->
+    <section id="every-angle" class="scroll-track-section">
+      <div class="sticky-scroll-content">
+        <div class="angle-header">
+          <h2 class="angle-title">every angle, no clicks</h2>
+          <div id="angle-degrees-text" class="angle-degrees-text">Eclipse One — 0°</div>
+        </div>
+
+        <!-- Component breakdown, driven by exploded-view scroll progress -->
+        <div class="breakdown-panel" id="breakdown-panel">
+          <div class="breakdown-eyebrow">Anatomy</div>
+
+          <div class="breakdown-stack">
+            <article class="breakdown-card is-active" data-part="0">
+              <div class="breakdown-index">01 / 04</div>
+              <h3 class="breakdown-name">Upper</h3>
+              <p class="breakdown-lede">Structure without weight.</p>
+              <dl class="breakdown-specs">
+                <div><dt>Material</dt><dd>Engineered mesh, welded synthetic overlays</dd></div>
+                <div><dt>Comfort</dt><dd>Airflow across the forefoot, locked at the heel</dd></div>
+                <div><dt>Why it matters</dt><dd>Support comes from the overlay geometry, not from extra material</dd></div>
+              </dl>
+            </article>
+
+            <article class="breakdown-card" data-part="1">
+              <div class="breakdown-index">02 / 04</div>
+              <h3 class="breakdown-name">Insole</h3>
+              <p class="breakdown-lede">The layer you actually feel.</p>
+              <dl class="breakdown-specs">
+                <div><dt>Material</dt><dd>Moulded memory foam, antimicrobial top cloth</dd></div>
+                <div><dt>Comfort</dt><dd>Contours to your footbed within a few wears</dd></div>
+                <div><dt>Why it matters</dt><dd>Pressure spreads across the whole foot instead of loading the heel</dd></div>
+              </dl>
+            </article>
+
+            <article class="breakdown-card" data-part="2">
+              <div class="breakdown-index">03 / 04</div>
+              <h3 class="breakdown-name">Midsole</h3>
+              <p class="breakdown-lede">Compression, returned.</p>
+              <dl class="breakdown-specs">
+                <div><dt>Material</dt><dd>Compression-moulded EVA with an encapsulated air unit</dd></div>
+                <div><dt>Comfort</dt><dd>Soft landing, measured rebound</dd></div>
+                <div><dt>Why it matters</dt><dd>Impact is absorbed by the foam rather than by your joints</dd></div>
+              </dl>
+            </article>
+
+            <article class="breakdown-card" data-part="3">
+              <div class="breakdown-index">04 / 04</div>
+              <h3 class="breakdown-name">Outsole</h3>
+              <p class="breakdown-lede">Contact, held.</p>
+              <dl class="breakdown-specs">
+                <div><dt>Material</dt><dd>High-abrasion rubber, segmented tread</dd></div>
+                <div><dt>Comfort</dt><dd>Predictable grip on wet and loose ground</dd></div>
+                <div><dt>Why it matters</dt><dd>Tread segments flex independently so the foot rolls naturally</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="breakdown-rail" id="breakdown-rail">
+            <button class="rail-dot is-active" data-part="0"><span>Upper</span></button>
+            <button class="rail-dot" data-part="1"><span>Insole</span></button>
+            <button class="rail-dot" data-part="2"><span>Midsole</span></button>
+            <button class="rail-dot" data-part="3"><span>Outsole</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Section 3: The build (rough) — scrolls up over the fixed product viewer -->
+    <section id="the-build" class="build-section">
+      <div class="build-inner">
+        <div class="build-head">
+          <div class="build-eyebrow">03 — The build</div>
+          <h2 class="build-title">engineered for the long run</h2>
+          <p class="build-lede">
+            Four hundred hours of wear testing before a single pair shipped. What follows
+            is what survived it.
+          </p>
+        </div>
+
+        <div class="build-grid">
+          <article class="build-card">
+            <div class="build-card-metric">248<span>g</span></div>
+            <h3 class="build-card-title">Per shoe, size 9</h3>
+            <p class="build-card-body">
+              Light enough to forget, structured enough to hold shape through a full season.
+            </p>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card-metric">12<span>mm</span></div>
+            <h3 class="build-card-title">Heel-to-toe drop</h3>
+            <p class="build-card-body">
+              Tuned for walking and easy distance rather than a single discipline.
+            </p>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card-metric">68<span>%</span></div>
+            <h3 class="build-card-title">Recycled content</h3>
+            <p class="build-card-body">
+              Upper mesh and midsole foam, measured by weight. Verified per production run.
+            </p>
+          </article>
+        </div>
+
+        <div class="build-cta-row">
+          <button class="build-cta" id="build-reserve-btn">Reserve your pair</button>
+          <span class="build-cta-note"><span id="build-stock-note">255 of 500 remaining</span> · closes in <span id="build-countdown">04:09:38</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top-row">
+        <div class="footer-left">
+          &copy; 2026 NOVA KICKS APAC PTY LTD. CRAFTED BY <a href="#" class="footer-crafted-link">BEARPLUS</a>
+        </div>
+        <div class="footer-nav">
+          <a href="#">QHSE</a>
+          <a href="#">PRIVACY POLICY</a>
+          <a href="#">TERMS &amp; CONDITIONS</a>
+          <a href="#">PAYMENT POLICY</a>
+          <a href="#">DELIVERY POLICY</a>
+          <a href="#">REFUND &amp; RETURNS POLICY</a>
+          <a href="#">COOKIE SETTINGS</a>
+        </div>
+        <div class="footer-right">
+          ALL PRICES IN AUD, INCLUSIVE OF GST. POWERED BY STRIPE.
+        </div>
+      </div>
+
+      <div class="footer-giant-text-container" id="footer-dispersion-container">
+        <canvas id="footer-dispersion-canvas"></canvas>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

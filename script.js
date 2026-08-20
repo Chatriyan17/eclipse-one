@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const preloadedShoeImages = [];
 
   // Configuration for Section 2 exploded frames
-  const totalExplodedFrames = 91;
+  const totalExplodedFrames = 108;
   const preloadedExplodedImages = [];
 
   // Format frame filename with 6-digit zero padding
@@ -47,8 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Format exploded frame filename
   function getExplodedFramePath(index) {
-    const paddedIndex = String(index).padStart(6, '0');
-    return `Section 2 animation/shoe4_exploded_transparent_frames/frame_${paddedIndex}.png?v=2`;
+    const frameNumber = 36 + index;
+    const paddedIndex = String(frameNumber).padStart(6, '0');
+    return `Section 2 animation/shoe4_exploded_transparent_frames/frame_${paddedIndex}.webp?v=3`;
   }
 
   // Draw specific frame onto canvas
@@ -736,9 +737,314 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initFooterDispersion();
 
+  // Section 4 friction cards: scroll-scrubbed opacity animation.
+  // Each card's opacity is mapped directly to its scroll position in the
+  // viewport. Fade in from 80% → 50% viewport, full at center, fade out
+  // from 20% → 0% viewport. Reversible in both directions.
+  // Also reveals the heading and tag with an editorial entrance.
+  (function initFrictionCards() {
+    const section = document.getElementById('friction');
+    if (!section) return;
+
+    const cards = Array.from(section.querySelectorAll('.friction-card'));
+    if (!cards.length) return;
+
+    // --- Heading & tag reveal via IntersectionObserver ---
+    const headline = section.querySelector('.friction-headline');
+    const tag = section.querySelector('.friction-tag');
+
+    // Split each .h-line into .h-word spans and stagger them. Words within a
+    // line step 100ms apart, and each line starts 300ms after the one above,
+    // so the reveal reads as a diagonal sweep rather than a single pop.
+    // Element children (the gradient-blocked PAIR) are wrapped whole rather
+    // than flattened, so their styling survives the split.
+    function initHeadlineFlip(heading) {
+      if (!heading || heading.dataset.split === 'true') return;
+
+      const LINE_STEP = 0.3;
+      const WORD_STEP = 0.1;
+
+      heading.querySelectorAll('.h-line').forEach((line, lineIndex) => {
+        const words = [];
+
+        Array.from(line.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent.split(/\s+/).forEach((token) => {
+              if (!token) return;
+              const word = document.createElement('span');
+              word.className = 'h-word';
+              word.textContent = token;
+              words.push(word);
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const word = document.createElement('span');
+            word.className = 'h-word';
+            word.appendChild(node.cloneNode(true));
+            words.push(word);
+          }
+        });
+
+        // Rebuild the line with a real space between words — .h-word is
+        // inline-block, so collapsed whitespace would run them together.
+        line.textContent = '';
+        words.forEach((word, wordIndex) => {
+          if (wordIndex > 0) line.appendChild(document.createTextNode(' '));
+          word.style.transitionDelay =
+            (lineIndex * LINE_STEP + wordIndex * WORD_STEP).toFixed(2) + 's';
+          line.appendChild(word);
+        });
+      });
+
+      heading.dataset.split = 'true';
+    }
+
+    initHeadlineFlip(headline);
+
+    if (headline || tag) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (headline) headline.classList.add('is-revealed');
+              if (tag) tag.classList.add('is-revealed');
+              revealObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealObserver.observe(section);
+    }
+
+    // --- Pin geometry ---
+    // The left column pins under the fixed nav while the cards keep scrolling
+    // past it, and the section only lets go once the last card is level with
+    // the headline. Two things follow from that:
+    //
+    //   1. A card is in focus when its centre meets the HEADLINE, not when it
+    //      reaches the middle of the viewport.
+    //   2. The pin has to release at the exact moment the last card hits that
+    //      focus line. Release earlier and card 04 never gets its turn; later
+    //      and the section sits there pinned with nothing left to animate.
+    //
+    // (2) is paid for with the list's bottom padding, since that padding is
+    // what makes the right column taller than the left and so decides how far
+    // the sticky block can travel. Solving "last card centre === focus line at
+    // the moment of release" gives:
+    //
+    //   padBottom = stickyHeight - lastCardHeight / 2 - focusOffset
+    //
+    // where focusOffset is the headline's centre measured from the top of the
+    // sticky block. Everything is measured rather than hard-coded, so it holds
+    // up across font loading, resizes and copy edits.
+    const leftSticky = section.querySelector('.friction-left-sticky');
+    const list = section.querySelector('.friction-list');
+
+    let focusY = window.innerHeight / 2;
+
+    function syncPinGeometry() {
+      const pins = leftSticky &&
+        getComputedStyle(leftSticky).position === 'sticky';
+
+      // Stacked mobile layout: nothing pins, so focus on the viewport centre
+      // and hand the padding back to the stylesheet.
+      if (!pins || !headline || !list) {
+        if (list) list.style.paddingBottom = '';
+        focusY = window.innerHeight / 2;
+        return;
+      }
+
+      const stickyTop = parseFloat(getComputedStyle(leftSticky).top) || 0;
+      const stickyRect = leftSticky.getBoundingClientRect();
+      const headRect = headline.getBoundingClientRect();
+      const focusOffset = (headRect.top - stickyRect.top) + headRect.height / 2;
+      const lastCard = cards[cards.length - 1];
+
+      focusY = stickyTop + focusOffset;
+      list.style.paddingBottom = Math.max(
+        0,
+        Math.round(stickyRect.height - lastCard.offsetHeight / 2 - focusOffset)
+      ) + 'px';
+    }
+
+    // --- Scroll-scrubbed card opacity ---
+    // Full opacity within PLATEAU of the focus line, then eased away over
+    // FALLOFF. The falloff is wide enough to keep two or three cards on screen
+    // at once so the column never reads as empty.
+    const PLATEAU = 70;
+    const FALLOFF = 420;
+
+    let queued = false;
+
+    // Attempt smooth easing via a simple ease-in-out curve
+    function easeInOut(t) {
+      return t < 0.5
+        ? 2 * t * t
+        : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function update() {
+      queued = false;
+
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        // Distance from the card's centre to the focus line — the headline
+        // while pinned, the viewport centre once the layout stacks.
+        const distance = Math.abs(rect.top + rect.height / 2 - focusY);
+        const t = Math.min(Math.max((distance - PLATEAU) / FALLOFF, 0), 1);
+        const opacity = 1 - easeInOut(t);
+
+        // Apply opacity directly (no CSS transition — scrubbed to scroll)
+        card.style.opacity = opacity;
+
+        // Toggle is-active class at high opacity for accent styling
+        const isActive = opacity >= 0.85;
+        card.classList.toggle('is-active', isActive);
+      });
+    }
+
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+
+    function onResize() {
+      syncPinGeometry();
+      onScroll();
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+
+    // Card and headline heights both settle only once the webfont lands, so
+    // remeasure when it does.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(onResize);
+    }
+
+    // Initial calculation
+    syncPinGeometry();
+    update();
+  })();
+
+  // Section 3 gallery: release the masonry cascade the first time the grid
+  // comes into view. The per-tile stagger lives in CSS transition-delay; this
+  // only decides when to start it, then disconnects so it plays once.
+  (function initWornGallery() {
+    const gallery = document.getElementById('worn-gallery');
+    if (!gallery) return;
+
+    const reveal = () => gallery.classList.add('is-revealed');
+
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return; // no .js-cascade, so the tiles were never hidden
+    }
+
+    // Opt the grid into the hidden resting state only now that the cascade is
+    // definitely going to run.
+    gallery.classList.add('js-cascade');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          reveal();
+          observer.disconnect();
+        });
+      },
+      // Enough of the grid on screen that the cascade reads as deliberate
+      // rather than already half over by the time it is looked at.
+      { threshold: 0.2 }
+    );
+
+    observer.observe(gallery);
+  })();
+
+  // Ambient hearts drifting up the right column of the friction section. They
+  // rise on their own clock — independent of both cursor and scroll — growing
+  // from small to full size as they climb, then fading out near the top.
+  (function initHeartTrail() {
+    const section = document.getElementById('friction');
+    const field = document.getElementById('heart-field');
+    if (!section || !field) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SPAWN_EVERY = 620;   // ms between hearts, before jitter
+    const MAX_LIVE = 14;       // keeps the drift sparse, as in the reference
+    const MIN_SIZE = 34;       // final size; they start at 0.22x and grow
+    const MAX_SIZE = 96;
+    const MIN_DUR = 4600;
+    const MAX_DUR = 7600;
+    const X_FROM = 0.55;       // right column only
+    const X_TO = 0.95;
+
+    let live = 0;
+    let timer = null;
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    function spawn() {
+      if (live >= MAX_LIVE) return;
+
+      const rect = field.getBoundingClientRect();
+      if (!rect.height) return;
+
+      // Spawn just below the bottom of whatever part of the field is currently
+      // on screen, so hearts always enter in view no matter the scroll position.
+      const viewportBottom = Math.min(rect.height, -rect.top + window.innerHeight);
+      const size = rand(MIN_SIZE, MAX_SIZE);
+      const duration = rand(MIN_DUR, MAX_DUR);
+
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.style.left = `${rand(X_FROM, X_TO) * rect.width}px`;
+      heart.style.top = `${viewportBottom + rand(0, 40)}px`;
+      heart.style.width = `${size}px`;
+      heart.style.height = `${size}px`;
+      heart.style.setProperty('--r', `${rand(-16, 16)}deg`);
+      heart.style.setProperty('--dx', `${rand(-70, 70)}px`);
+      heart.style.setProperty('--rise', `${window.innerHeight + 160}px`);
+      heart.style.setProperty('--dur', `${duration}ms`);
+      heart.innerHTML = '<svg><use href="#heart-shape"/></svg>';
+
+      // A backgrounded tab pauses CSS animations, so animationend may never
+      // arrive. Without the timeout fallback those hearts would leak and `live`
+      // would never decrement, jamming the cap and killing the effect for good.
+      let retired = false;
+      const retire = () => {
+        if (retired) return;
+        retired = true;
+        heart.remove();
+        live--;
+      };
+
+      heart.addEventListener('animationend', retire);
+      setTimeout(retire, duration + 400);
+
+      field.appendChild(heart);
+      live++;
+    }
+
+    function onScreen() {
+      const r = section.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    }
+
+    // A plain interval that gates on visibility each tick. Cheaper than it
+    // looks (one rect read per tick) and, unlike an IntersectionObserver, it
+    // has no callback that can fail to arrive and leave the effect never
+    // started.
+    timer = setInterval(() => {
+      if (document.hidden || !onScreen()) return;
+      spawn();
+    }, SPAWN_EVERY);
+  })();
+
   // Single source of truth for the drop counter. The count appears in the nav
-  // pill, the hero ring (number, label and arc) and the Section 3 note — driving
-  // them from here stops them drifting apart.
+  // pill and the hero ring (number, label and arc) — driving them from here
+  // stops them drifting apart.
   (function initStockCount() {
     const REMAINING = 255;
     const TOTAL = 500;
@@ -758,16 +1064,12 @@ document.addEventListener('DOMContentLoaded', () => {
       arc.setAttribute('stroke-dasharray', circumference.toFixed(1));
       arc.setAttribute('stroke-dashoffset', (circumference * (1 - REMAINING / TOTAL)).toFixed(1));
     }
-
-    const note = document.getElementById('build-stock-note');
-    if (note) note.textContent = `${REMAINING} of ${TOTAL} remaining`;
   })();
 
   // Stock Ring Countdown Timer
   (function initPairsLeftCountdown() {
     const countdownEl = document.getElementById('ring-countdown');
     if (!countdownEl) return;
-    const buildCountdownEl = document.getElementById('build-countdown');
 
     // Start from 4h 9m 38s in seconds
     let remaining = 4 * 3600 + 9 * 60 + 38;
@@ -776,7 +1078,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function render(text) {
       countdownEl.textContent = text;
-      if (buildCountdownEl) buildCountdownEl.textContent = text;
     }
 
     function tick() {
@@ -793,6 +1094,160 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     tick();
+  })();
+
+  // Align the drop note's left edge with the left edge of the "E" in the
+  // huge ECLIPSE ONE backdrop text. That text is centred and sized in vw, so
+  // its rendered left edge moves with viewport width and webfont metrics —
+  // measure it with canvas (matching font/weight/letter-spacing) instead of
+  // hardcoding a percentage that would drift out of alignment.
+  (function alignHeroDropNote() {
+    const bgText = document.querySelector('.hero-bg-text');
+    const note = document.querySelector('.hero-drop-note');
+    if (!bgText || !note) return;
+
+    const measureCanvas = document.createElement('canvas');
+    const measureCtx = measureCanvas.getContext('2d');
+
+    function align() {
+      const styles = getComputedStyle(bgText);
+      const fontSize = parseFloat(styles.fontSize);
+      const letterSpacing = parseFloat(styles.letterSpacing) || 0;
+      const text = bgText.textContent;
+
+      measureCtx.font = `${styles.fontWeight} ${fontSize}px ${styles.fontFamily}`;
+      let textWidth;
+      if ('letterSpacing' in measureCtx) {
+        measureCtx.letterSpacing = `${letterSpacing}px`;
+        textWidth = measureCtx.measureText(text).width;
+      } else {
+        textWidth = measureCtx.measureText(text).width + letterSpacing * (text.length - 1);
+      }
+
+      // Keep the same shoe-clearance margin the width clamp in CSS assumes
+      // (right edge stays inside 50vw - 320px) so a far-right "E" position
+      // can never push the note into the shoe.
+      const noteWidth = parseFloat(getComputedStyle(note).width);
+      const maxLeft = window.innerWidth * 0.5 - 320 - noteWidth;
+      const rawLeft = (window.innerWidth - textWidth) / 2;
+      const textLeft = Math.min(Math.max(rawLeft, 0), Math.max(maxLeft, 0));
+      note.style.left = `${textLeft}px`;
+    }
+
+    align();
+    window.addEventListener('resize', align);
+
+    // Text metrics settle only once the webfont lands, so remeasure when it does.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(align);
+    }
+  })();
+
+  // Section 5 — size picker. Selecting a chip lights it and unlocks the rail's
+  // CTA, whose label doubles as the instruction while no size is chosen.
+  (function initSizePicker() {
+    const grid = document.getElementById('size-grid');
+    const cta = document.getElementById('reserve-cta');
+    const ctaLabel = document.getElementById('reserve-cta-label');
+    if (!grid || !cta || !ctaLabel) return;
+
+    const chips = Array.from(grid.querySelectorAll('.size-chip'));
+
+    // US men's foot-length-to-size chart, cm — a consistent 0.85cm per full
+    // size (0.425cm per half) rather than a hand-typed table, so every whole
+    // size's range comes out close to the same width on the ruler. A chart
+    // with uneven real-world deltas would make e.g. size 8's highlight render
+    // visibly thinner than size 6's, reading as a bug rather than data.
+    const SIZE_LENGTH_CM = {
+      5.5: 23.6, 6: 24.0, 6.5: 24.4, 7: 24.9, 7.5: 25.3, 8: 25.7, 8.5: 26.1,
+      9: 26.6, 9.5: 27.0, 10: 27.4, 10.5: 27.8, 11: 28.3, 11.5: 28.7, 12: 29.1, 12.5: 29.5,
+    };
+    const RULER_MIN = 23;
+    const RULER_MAX = 30;
+
+    function rangeForSize(size) {
+      const lo = (SIZE_LENGTH_CM[size] + SIZE_LENGTH_CM[size - 0.5]) / 2;
+      const hi = (SIZE_LENGTH_CM[size] + SIZE_LENGTH_CM[size + 0.5]) / 2;
+      return [lo, hi];
+    }
+
+    const ruler = document.getElementById('size-ruler');
+    const highlight = document.getElementById('ruler-highlight');
+    const readout = document.getElementById('ruler-readout-text');
+
+    function updateRuler(size) {
+      if (!ruler || !highlight || !readout) return;
+      const [lo, hi] = rangeForSize(Number(size));
+      const leftPct = ((lo - RULER_MIN) / (RULER_MAX - RULER_MIN)) * 100;
+      const widthPct = ((hi - lo) / (RULER_MAX - RULER_MIN)) * 100;
+
+      highlight.style.left = `${leftPct}%`;
+      highlight.style.width = `${widthPct}%`;
+      highlight.classList.add('is-active');
+
+      readout.textContent = `Size ${size} → ${lo.toFixed(1)}–${hi.toFixed(1)} cm`;
+      readout.classList.add('is-active');
+    }
+
+    grid.addEventListener('click', (e) => {
+      const chip = e.target.closest('.size-chip');
+      if (!chip || chip.disabled) return;
+
+      chips.forEach((c) => {
+        const isTarget = c === chip;
+        c.classList.toggle('is-selected', isTarget);
+        // Sold-out chips are never pressable, so they carry no aria-pressed.
+        if (!c.disabled) c.setAttribute('aria-pressed', String(isTarget));
+      });
+
+      cta.disabled = false;
+      ctaLabel.textContent = `Reserve size ${chip.dataset.size}`;
+      updateRuler(chip.dataset.size);
+    });
+  })();
+
+  // The three Reserve buttons had no behaviour; point them all at section 6.
+  (function initReserveLinks() {
+    const target = document.getElementById('reserve');
+    if (!target) return;
+
+    ['nav-reserve-btn', 'hero-shop-btn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+
+  // Section 6 — FAQ accordion. One panel open at a time, matching the
+  // reference: with ten items, allowing them all open would push the last
+  // question far below the fold and strand the sticky heading.
+  (function initFaqAccordion() {
+    const list = document.getElementById('faq-list');
+    if (!list) return;
+
+    const items = Array.from(list.querySelectorAll('.faq-item'));
+
+    function setOpen(item, open) {
+      item.classList.toggle('is-open', open);
+      const btn = item.querySelector('.faq-q');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+    }
+
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.faq-q');
+      if (!btn) return;
+
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('is-open');
+
+      // Close every panel first, then re-open the clicked one unless the
+      // click was on the already-open item — that makes a second click
+      // collapse it rather than being a no-op.
+      items.forEach((i) => setOpen(i, false));
+      if (!wasOpen) setOpen(item, true);
+    });
   })();
 
   // Start preloader

@@ -6,6 +6,49 @@
   --color-secondary: #FF5500; /* Vibrant Shoe Orange */
   --color-text-main: #FFFFFF; /* Headline Paper White */
   --color-text-muted: #9E9EA8; /* Muted Silver/Grey Body text */
+
+  /* ---------------------------------------------------------------------
+     ORANGE RAMP — one hue family (~20°), varied in lightness and chroma.
+
+     The page used to paint every accent in #FF5500 at full strength, so a
+     section eyebrow shouted as loudly as the Reserve button and none of it
+     registered as important. These steps exist so each element can take the
+     weight its job deserves while staying unmistakably the same orange.
+
+     Use --o-core ONLY for a real action. Everything decorative steps down.
+     --------------------------------------------------------------------- */
+  --o-ember: #8F3300;  /* deepest — atmosphere, giant background type */
+  --o-deep:  #C24200;  /* recessed fills, scrollbar, gradient starts */
+  --o-core:  #FF5500;  /* THE signature. Primary actions only. */
+  --o-lift:  #FF7A2E;  /* hover of --o-core */
+  --o-warm:  #FF9A4D;  /* softer highlight — live values, active states */
+  --o-sand:  #D9906B;  /* desaturated — section eyebrows, quiet labels */
+  --o-clay:  #A8735A;  /* quietest — supporting icons, meta text */
+
+  /* --------------------------------------------------------------------
+     ROLE TOKENS. Elements reference these, not the ramp directly, so a
+     role can be re-pitched in one place without hunting through selectors.
+     -------------------------------------------------------------------- */
+  --accent-action: var(--o-core);        /* buttons that reserve/buy */
+  --accent-action-hover: var(--o-lift);
+  --accent-live: var(--o-warm);          /* changing values: stock, counters */
+  --accent-label: var(--o-sand);         /* eyebrows and section counters */
+  --accent-quiet: var(--o-clay);         /* supporting icons, small meta */
+
+  /* Tints. Standardised so a border or wash is the same weight everywhere
+     instead of drifting between 0.2 / 0.22 / 0.25 / 0.3 / 0.35 per section. */
+  --accent-surface: rgba(255, 85, 0, 0.07);
+  --accent-line: rgba(255, 85, 0, 0.2);
+  --accent-line-strong: rgba(255, 85, 0, 0.38);
+
+  /* Action glows, likewise shared rather than re-typed per button. */
+  --accent-glow-sm: 0 4px 16px rgba(255, 85, 0, 0.18);
+  --accent-glow-md: 0 6px 20px rgba(255, 85, 0, 0.28);
+  --accent-glow-lg: 0 10px 28px rgba(255, 85, 0, 0.42);
+
+  /* Block fill behind a highlighted word in a headline. Shared by the
+     section 3 and section 5 headings so both marks stay identical. */
+  --accent-grad: linear-gradient(95deg, #E03400 0%, #FF5500 45%, #FF9A4D 100%);
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
   --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -24,7 +67,7 @@ html {
   color: var(--color-text-main);
   font-family: var(--font-body);
   scrollbar-width: thin;
-  scrollbar-color: #FF5500 #0a0a0a;
+  scrollbar-color: var(--o-deep) #0a0a0a;
 }
 
 /* Webkit scrollbar styling (Chrome, Safari, Edge) */
@@ -37,13 +80,13 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FF5500;
+  background: var(--o-deep);
   border-radius: 10px;
   border: 2px solid #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF7A2E;
+  background: var(--o-core);
 }
 
 body {
@@ -343,8 +386,8 @@ body {
   margin-top: -130px;
   margin-left: -130px;
   border-radius: 50%;
-  border: 3px solid #FF5500;
-  box-shadow: 0 0 60px #FF5500, inset 0 0 40px #FF7A2E;
+  border: 3px solid var(--o-core);
+  box-shadow: 0 0 60px var(--o-core), inset 0 0 40px var(--o-lift);
   transform: scale(0);
   opacity: 0;
   transition: transform 1.2s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 1.2s ease;
@@ -416,9 +459,9 @@ body {
   position: absolute;
   width: 6px;
   height: 6px;
-  background-color: #FF7A2E;
+  background-color: var(--o-lift);
   border-radius: 50%;
-  box-shadow: 0 0 12px #FF5500, 0 0 20px #FF7A2E;
+  box-shadow: 0 0 12px var(--o-core), 0 0 20px var(--o-lift);
   pointer-events: none;
   opacity: 1;
   transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
@@ -501,7 +544,9 @@ body {
   line-height: 1;
   letter-spacing: -0.5px;
   text-transform: none;
-  color: #FF5500; /* Matching footer & shoe orange */
+  /* White, not orange. Sitting inches from the orange RESERVE button, an
+     orange wordmark split the nav's accent between a label and an action. */
+  color: var(--color-text-main);
   white-space: nowrap;
   opacity: 0;
   max-width: 0;
@@ -552,7 +597,7 @@ body {
 .status-dot {
   width: 7px;
   height: 7px;
-  background-color: #FF5500;
+  background-color: var(--accent-live);
   border-radius: 50%;
   display: inline-block;
   box-shadow: 0 0 8px rgba(255, 85, 0,0.8);
@@ -569,7 +614,7 @@ body {
 
 /* Reserve CTA Button matching screenshot */
 .nav-reserve-btn {
-  background-color: #FF5500;
+  background-color: var(--accent-action);
   color: #0b0e14;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
@@ -582,16 +627,16 @@ body {
   cursor: pointer;
   outline: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 16px rgba(255, 85, 0,0.2);
+  box-shadow: var(--accent-glow-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .nav-reserve-btn:hover {
-  background-color: #FF7A2E;
+  background-color: var(--accent-action-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(255, 85, 0,0.4);
+  box-shadow: var(--accent-glow-lg);
   color: #000000;
 }
 
@@ -838,8 +883,8 @@ body {
   right: 15%;
   width: 450px;
   height: 450px;
-  background-color: #FF5500; /* Warm shoe orange ambient spotlight */
-  opacity: 0.08;
+  background-color: var(--o-deep); /* ambient spotlight — recessed, not signature */
+  opacity: 0.09;
 }
 
 .glow-deep {
@@ -871,9 +916,13 @@ body {
   font-size: 13vw;
   letter-spacing: -3px;
   line-height: 1;
-  color: #FF5500; /* Matching footer & shoe orange */
-  opacity: 0.18; /* Rich subtle orange backdrop */
-  text-shadow: 0 0 60px rgba(255, 85, 0, 0.35);
+  /* Deep ember rather than the signature orange. At 13vw this is the single
+     largest coloured area on the page — in --o-core it read as a second CTA
+     competing with the actual buttons. Dropped to the darkest step and lifted
+     slightly in opacity, it stays a warm backdrop without pulling focus. */
+  color: var(--o-ember);
+  opacity: 0.26;
+  text-shadow: 0 0 60px rgba(255, 85, 0, 0.18);
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
@@ -887,19 +936,24 @@ body.is-scrolled .hero-bg-text {
   transform: translate(-50%, -75%) scale(0.85);
 }
 
-/* Stock Ring Widget */
-.stock-ring-widget {
+/* Limited Edition Hero Stock Card Widget */
+.hero-stock-widget {
   position: absolute;
-  bottom: 10%;
+  bottom: 8%;
   right: 4%;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  width: 320px;
+  padding: 24px 22px;
+  background: rgba(10, 12, 16, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 85, 0, 0.08);
   opacity: 0;
   transform: translateY(20px);
   animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  user-select: none;
 }
 
 @keyframes cardReveal {
@@ -909,97 +963,263 @@ body.is-scrolled .hero-bg-text {
   }
 }
 
-.ring-wrapper {
-  position: relative;
-  width: 210px;
-  height: 210px;
-  transform: scale(0.75);
-  transform-origin: center;
-}
-
-.ring-svg {
-  display: block;
-  filter: drop-shadow(0 0 16px rgba(255, 85, 0, 0.35));
-}
-
-/* Dark filled circle behind the SVG ring */
-.ring-wrapper::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 50%;
-  background: #000000;
-  z-index: 0;
-}
-
-.ring-fill {
-  transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ring-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  z-index: 1;
-}
-
-.ring-shoe-icon {
-  width: 32px;
-  height: 20px;
-  margin-bottom: 8px;
-  display: block;
-}
-
-.ring-number {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 900;
-  font-size: 56px;
-  line-height: 1;
-  letter-spacing: -2px;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.ring-sublabel {
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #FF5500;
-}
-
-/* Closes pill below the ring */
-.ring-closes-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  background: rgba(10, 10, 12, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.ring-closes-label {
+.stock-widget-eyebrow {
   font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
+  color: var(--accent-label);
+  margin-bottom: 8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
 }
 
-.ring-closes-time {
-  font-family: 'Consolas', 'Roboto Mono', monospace;
+.stock-widget-counter {
+  font-family: 'Outfit', sans-serif;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  letter-spacing: -1.5px;
+}
+
+.stock-widget-counter .count-current {
+  color: #FFFFFF;
+}
+
+.stock-widget-counter .count-divider {
+  color: var(--accent-live);
+  font-weight: 900;
+  margin: 0 1px;
+}
+
+.stock-widget-counter .count-total {
+  color: #FFFFFF;
+}
+
+.stock-widget-subhead {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+/* Segmented Progress Bar */
+.stock-segmented-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.bar-segment {
+  flex: 1;
+  height: 22px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bar-segment.active {
+  background-color: var(--accent-live);
+  box-shadow: 0 0 8px rgba(255, 85, 0, 0.5);
+}
+
+.stock-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 14px;
+}
+
+.stock-bar-meta .meta-remaining {
+  color: var(--accent-live);
+}
+
+.stock-bar-meta .meta-total {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.stock-widget-desc {
+  font-family: 'Inter', sans-serif;
   font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.stock-widget-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--accent-action);
+  color: #0E121A;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--accent-glow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.stock-widget-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--accent-glow-lg);
+  background-color: var(--accent-action-hover);
+}
+
+.stock-widget-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.stock-widget-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.stock-widget-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Drop terms — mirrors .hero-stock-widget in the opposite corner on the same
+   4%/8% inset. Deliberately left bare rather than given the glass card
+   treatment: two facing panels would box the shoe in. */
+.hero-drop-note {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  z-index: 20;
+  /* The shoe is a fixed 600px block centred in the viewport, so its left edge
+     sits at 50vw - 300px. Holding the note's right edge inside that (4% inset
+     + width, less a 20px gutter) keeps the two from ever meeting, at any
+     width, instead of relying on the image's transparent margin. */
+  width: clamp(250px, calc(46vw - 320px), 340px);
+  opacity: 0;
+  transform: translateY(20px);
+  /* Same entrance as the stock widget, a beat later so the corners stagger. */
+  animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+
+/* Matches .stock-widget-eyebrow so both corners are labelled the same way. */
+.hero-drop-eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-label);
+  margin-bottom: 12px;
+}
+
+.hero-drop-copy {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 22px;
+}
+
+.hero-drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-drop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.hero-drop-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Same fill and lift as .stock-widget-btn — one primary action colour across
+   the whole hero. */
+.hero-drop-btn--solid {
+  background: var(--color-primary);
+  color: #0E121A;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  box-shadow: var(--accent-glow-md);
+}
+
+.hero-drop-btn--solid:hover {
+  background-color: var(--accent-action-hover);
+  box-shadow: var(--accent-glow-lg);
+}
+
+/* Secondary action — mono, echoing the eyebrows used further down the page. */
+.hero-drop-btn--ghost {
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.hero-drop-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+/* The shoe is a fixed 600px block in the middle of the hero, so below this
+   width — or on a short viewport — the corner it would occupy is no longer
+   free and the note would land on top of the product. */
+@media (max-width: 1199px), (max-height: 759px) {
+  .hero-drop-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drop-note {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .edition-tag {
@@ -1123,7 +1343,7 @@ body.is-scrolled .hero-bg-text {
   font-size: 14px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--accent-live);
   opacity: 0.9;
   display: none;
 }
@@ -1150,7 +1370,7 @@ body.is-scrolled .hero-bg-text {
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--accent-label);
   margin-bottom: 20px;
 }
 
@@ -1199,7 +1419,7 @@ body.is-scrolled .hero-bg-text {
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.2px;
-  color: var(--color-primary);
+  color: var(--accent-label);
   margin-bottom: 24px;
 }
 
@@ -1410,9 +1630,9 @@ body.is-scrolled .hero-bg-text {
   letter-spacing: 2px;
   padding: 6px 14px;
   border-radius: 20px;
-  background: rgba(255, 85, 0, 0.08);
-  color: var(--color-primary);
-  border: 1px solid rgba(255, 85, 0,0.2);
+  background: var(--accent-surface);
+  color: var(--accent-label);
+  border: 1px solid var(--accent-line);
   margin-bottom: 20px;
 }
 
@@ -1452,7 +1672,7 @@ body.is-scrolled .hero-bg-text {
 
 .spec-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 85, 0, 0.3);
+  border-color: var(--accent-line-strong);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -1525,155 +1745,1336 @@ body.is-scrolled .hero-bg-text {
 }
 
 /* -------------------------------------
-   SECTION 3: THE BUILD (rough)
-   Opaque and above the fixed viewer, so it scrolls up over the shoe.
+   SECTION 3: THE FRICTION
+   Sticky headline beside a scrolling card stack. The card crossing the
+   viewport's focus line lights up; the rest stay grey. Opaque and above
+   .product-viewer (z-index 5) so it scrolls over the shoe.
    ------------------------------------- */
-.build-section {
+.friction-section {
   position: relative;
-  z-index: 30; /* above .product-viewer (z-index 5) */
+  z-index: 30;
   background-color: var(--color-bg);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 120px 48px;
+  /* Height of the fixed nav, and the breathing room above the grid row.
+     .friction-left-sticky pins at the SUM of the two, which is what makes the
+     headline lock at the exact moment the section's top edge meets the nav —
+     pin at the nav height alone and the section slides a further 200px before
+     anything catches. Keep these two as the single source for both values. */
+  --friction-nav: 65px;
+  /* Scale between a mobile floor and the 200px desktop value instead of a
+     fixed number — a phone doesn't have 200px of scroll to spare above the
+     pin. syncPinGeometry() re-measures the resolved --friction-pad-top on
+     every resize, so the pin/handoff math tracks it automatically. */
+  --friction-pad-top: clamp(64px, 14vw, 200px);
+  padding-top: var(--friction-pad-top);
+  /* Space after the grid row ends. Distinct from .friction-list's own
+     bottom padding, which syncPinGeometry() overwrites at runtime to time
+     the pin release — this one just adds room after that's already done. */
+  padding-bottom: clamp(64px, 14vw, 200px);
+  /* clip, NOT hidden — `overflow: hidden` makes this a scroll container,
+     which silently stops .friction-left-sticky from pinning. `clip` trims
+     the drifting hearts the same way without breaking sticky. */
+  overflow: clip;
+  --friction-grad: var(--accent-grad);
+  --friction-dim: #45454a;
 }
 
-.build-inner {
+/* Ambient floating hearts — drift up the right side of the section on their
+   own, independent of cursor and scroll. Retune the gradient here; the shape
+   itself lives in #heart-shape. */
+.heart-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  --heart-top: #FF3D00;
+  --heart-mid: #FF5500;
+  --heart-btm: #FFA55C;
+}
+
+.heart-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* never blocks the cards */
+  z-index: 1;           /* above the grid, behind the card copy */
+}
+
+.heart {
+  position: absolute;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: heartFloat var(--dur, 6000ms) linear forwards;
+}
+
+.heart svg {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+  height: 100%;
+  display: block;
+  fill: url(#heartGrad);
 }
 
-.build-eyebrow {
+/* Rises while scaling up — in the reference the hearts read as approaching,
+   smallest at the bottom of the column and largest as they exit the top. */
+@keyframes heartFloat {
+  0% {
+    transform: translate(-50%, 0) scale(0.22) rotate(var(--r, 0deg));
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    transform:
+      translate(calc(-50% + var(--dx, 0px)), calc(-1 * var(--rise, 800px)))
+      scale(1) rotate(var(--r, 0deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-field { display: none; }
+}
+
+/* Dashed grid backdrop — SVG tile so the dashes are exact. */
+.friction-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92'%3E%3Cpath d='M92 0V92M0 92H92' fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1' stroke-dasharray='3 7'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 55%, transparent 100%);
+}
+
+.friction-inner {
+  position: relative;
+  z-index: 2; /* card copy stays legible over the drifting hearts */
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 72px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.friction-left-sticky {
+  position: sticky;
+  top: calc(var(--friction-nav) + var(--friction-pad-top));
+  padding: 24px 0 0;
+}
+
+.friction-eyebrow {
   font-family: 'Consolas', 'Roboto Mono', monospace;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--color-primary);
-  margin-bottom: 20px;
+  color: var(--accent-label);
+  margin-bottom: 26px;
 }
 
-.build-title {
+.friction-headline {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.02;
-  letter-spacing: -2px;
-  text-transform: lowercase;
+  font-size: clamp(38px, 4.6vw, 74px);
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+  text-transform: uppercase;
   color: var(--color-text-main);
-  margin-bottom: 18px;
+  margin: 0;
+  opacity: 0;
+  /* Snap in — the per-word flip below is what the eye should read, not a fade. */
+  transition: opacity 0.25s linear;
 }
 
-.build-lede {
-  font-family: 'Inter', sans-serif;
+.friction-headline.is-revealed {
+  opacity: 1;
+}
+
+/* Per-word flip-up reveal.
+   Each line is its own overflow mask; the words start dropped below it and
+   rotated nearly edge-on, then swing upright on a per-word stagger. The wide
+   horizontal padding (cancelled by an equal negative margin) keeps the mask
+   from clipping letter overhang and the gradient block on PAIR; the smaller
+   vertical pair does the same for the mark's bottom padding. */
+.friction-headline .h-line {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  perspective: 200vw;
+  transform-style: preserve-3d;
+  padding: 0.04em 5rem 0.14em;
+  margin: -0.04em -5rem -0.14em;
+}
+
+.friction-headline .h-word {
+  display: inline-block;
+  transform: translateY(75%) rotateX(-88deg);
+  transform-origin: 50% 75%;
+  transform-style: preserve-3d;
+}
+
+/* Delays are written per word by initHeadlineFlip(), so the stagger scales
+   with however many words the headline ends up having. */
+.friction-headline.is-revealed .h-word {
+  transform: translateY(0) rotateX(0deg);
+  transition: transform 0.7s cubic-bezier(0, 0, 0, 1);
+}
+
+/* The highlighted word sits in a gradient block. */
+.friction-mark {
+  display: inline-block;
+  background-image: var(--friction-grad);
+  color: #fff;
+  padding: 0.02em 0.16em 0.08em;
+  margin: 0 0.04em;
+  line-height: 1;
+}
+
+.friction-tag {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 9px 16px;
+  transform: rotate(-2.2deg);
+  background: #0d0d10;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.friction-tag.is-revealed {
+  opacity: 1;
+  transform: rotate(-2.2deg);
+}
+
+/* Card column. Its height is what the sticky headline travels against, so the
+   bottom padding decides when the pin releases. syncPinGeometry() overwrites
+   that padding at runtime with the value that lands the LAST card level with
+   the headline exactly as the section lets go; the 100px here is only the
+   pre-script fallback. */
+.friction-list {
+  list-style: none;
+  margin: 0;
+  padding: 40px 0 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.friction-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 42px 36px;
+  min-height: 210px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(17, 17, 22, 0.5);
+  transition: border-color 0.45s ease, background-color 0.45s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  will-change: opacity;
+}
+
+
+.friction-card.is-active {
+  border-color: var(--accent-line-strong);
+  background: rgba(24, 16, 12, 0.55);
+}
+
+/* Number straddles the top border, notched out of it. */
+.friction-num {
+  position: absolute;
+  top: 0;
+  left: 26px;
+  transform: translateY(-50%);
+  padding: 0 8px;
+  background: var(--color-bg);
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--friction-dim);
+  transition: color 0.45s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.friction-card.is-active .friction-num {
+  opacity: 1;
+  transition-delay: 0s;
+  color: var(--accent-live);
+}
+
+.friction-icon {
+  display: block;
+  width: 52px;
+  height: 52px;
+  color: var(--friction-dim);
+  transition: color 0.45s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.friction-card.is-active .friction-icon {
+  opacity: 1;
+  transition-delay: 0.08s;
+  color: var(--accent-live);
+}
+
+.friction-icon .material-symbols-outlined {
+  font-size: 52px;
+  display: block;
+  line-height: 1;
+}
+
+/* Grey by default; going transparent reveals the clipped gradient beneath,
+   so the state change crossfades instead of snapping. */
+.friction-text {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(21px, 1.85vw, 30px);
+  line-height: 1.06;
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+  background-image: var(--friction-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--friction-dim);
+  -webkit-text-fill-color: var(--friction-dim);
+  transition: color 0.45s ease, -webkit-text-fill-color 0.45s ease, opacity 0.4s ease 0.1s;
+}
+
+.friction-card.is-active .friction-text {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.friction-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.friction-subtext {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: opacity 0.4s ease 0.18s, transform 0.4s ease 0.18s;
+}
+
+.friction-card.is-active .friction-subtext {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1099px) {
+  .friction-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 24px;
+  }
+  .friction-left-sticky {
+    position: static;
+    padding: 90px 0 0;
+  }
+  .friction-list {
+    padding: 48px 0 90px;
+    gap: 20px;
+  }
+  .friction-card {
+    padding: 30px 24px;
+    min-height: 0;
+    gap: 20px;
+  }
+  .friction-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friction-card,
+  .friction-num,
+  .friction-icon,
+  .friction-text,
+  .friction-subtext,
+  .friction-headline,
+  .friction-headline .h-word,
+  .friction-tag {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .friction-tag {
+    transform: rotate(-2.2deg) !important;
+  }
+}
+
+/* =====================================
+   SECTION 5: WHAT THEY LOOK LIKE WORN
+   Curated collections gallery layout
+   ===================================== */
+/* Sized to the viewport: the section is a flex column, the header takes what
+   it needs, and the gallery absorbs whatever is left. Every fixed gap scales
+   with the viewport so the mosaic keeps a usable share of the height on short
+   screens instead of being crushed by the heading. */
+.worn-section {
+  position: relative;
+  z-index: 15;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  padding: clamp(48px, 8vh, 104px) clamp(16px, 3.3vw, 48px);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.worn-inner {
+  flex: 1 1 auto;
+  min-height: 0; /* lets the gallery shrink rather than overflow the section */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.worn-header {
+  flex: 0 0 auto;
+  margin-bottom: clamp(20px, 3.6vh, 52px);
+}
+
+.worn-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(30px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-transform: capitalize;
+  color: var(--color-text-main);
+  margin-bottom: clamp(10px, 1.7vh, 22px);
+}
+
+/* Highlighted word — same gradient block as .friction-mark in section 3. */
+.worn-mark {
+  display: inline-block;
+  background-image: var(--accent-grad);
+  color: #fff;
+  padding: 0.02em 0.16em 0.08em;
+  margin: 0 0.04em;
+  line-height: 1;
+}
+
+.worn-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 62ch;
+}
+
+/* Bento mosaic. The grid has a definite height so the row tracks can be sized
+   in fr — that is what lets a hovered tile grow by re-weighting its tracks
+   rather than scaling over its neighbours. */
+.worn-gallery {
+  display: grid;
+  /* Five columns, four of them full height. Every photo is a full-body shot
+     with the shoe on the bottom edge, so a cell that is wider than its source
+     has to trim top and bottom — losing either the head or the product. Tall
+     cells invert that: the crop comes off the sides (background only) and the
+     whole figure survives. The four portrait sources take the full-height
+     columns; the two wider seated frames stack in the short middle column. */
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-areas:
+    "a b c d e"
+    "a f c d e";
+  gap: clamp(8px, 1.1vw, 16px);
+  /* Fills the space the header leaves. The resulting height is definite, which
+     is what the 1fr row tracks — and therefore the hover re-weighting — need. */
+  flex: 1 1 auto;
+  min-height: 0;
+  transition: grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              grid-template-rows 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.worn-tile--a { grid-area: a; }
+.worn-tile--b { grid-area: b; }
+.worn-tile--c { grid-area: c; }
+.worn-tile--d { grid-area: d; }
+.worn-tile--e { grid-area: e; }
+.worn-tile--f { grid-area: f; }
+
+.worn-tile {
+  position: relative;
+  margin: 0;
+  min-height: 0; /* grid items default to min-content; let the track decide */
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  /* Placeholder wash behind the photo while it loads. */
+  background: linear-gradient(135deg, rgba(255, 85, 0, 0.09) 0%, rgba(255, 85, 0, 0.03) 100%);
+  transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease;
+}
+
+/* Masonry cascade — tiles settle in column order, so the eye is carried left
+   to right across the grid rather than the whole block popping at once. The
+   middle column's two tiles follow each other before the run continues.
+
+   The hidden resting state is gated behind .js-cascade, which the script adds
+   itself. Written on .worn-tile directly it would strand the gallery at
+   opacity 0 if the script never ran; this way the photos simply show. */
+.worn-gallery.js-cascade .worn-tile {
+  opacity: 0;
+  transform: translateY(52px) scale(0.96);
+}
+
+.worn-gallery.js-cascade.is-revealed .worn-tile {
+  opacity: 1;
+  transform: none;
+}
+
+.worn-gallery.is-revealed .worn-tile--a { transition-delay: 0ms; }
+.worn-gallery.is-revealed .worn-tile--b { transition-delay: 160ms; }
+.worn-gallery.is-revealed .worn-tile--f { transition-delay: 320ms; }
+.worn-gallery.is-revealed .worn-tile--c { transition-delay: 480ms; }
+.worn-gallery.is-revealed .worn-tile--d { transition-delay: 640ms; }
+.worn-gallery.is-revealed .worn-tile--e { transition-delay: 800ms; }
+
+/* Absolutely positioned so the photo contributes no intrinsic height. Left in
+   flow, a tall source stretches its row past the track size and the section
+   outgrows the viewport. */
+.worn-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* --frame-* slides the crop window over the source; --focus-x anchors the
+     hover move horizontally. Both are per-tile, set below. */
+  object-position: var(--frame-x, 50%) var(--frame-y, 50%);
+  /* Origin pinned to the top edge: scaling then spills the whole 16% of extra
+     height below the tile, which is the room the lift travels into. Centred,
+     only half of it would sit underneath and the lift would run out at ~34px. */
+  transform-origin: var(--focus-x, 50%) 0%;
+  /* 0.9s rather than the original 0.6s — a, c, d, e now travel 330px on
+     hover (up from 150px), and the old faster duration made that much
+     distance read as a jump rather than a rise. Applies to every tile so the
+     lift and the settle-back share one speed regardless of which is playing. */
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover lifts the photo so the shoe rises well clear of the bottom edge. Kept
+   as a lift with a light scale rather than a zoom — a hard zoom crops straight
+   through the product.
+
+   Scale is a single uniform value (not split into sx/sy) so the photo keeps
+   its real proportions on hover instead of stretching — a stretched image
+   reads as a bug, not a zoom. The one number still has to be big enough that
+   the enlarged image's bottom edge clears the tile after translateY lifts it,
+   or the gradient placeholder would show through beneath the photo. */
+.worn-tile:hover .worn-tile-img {
+  transform: translateY(max(-150px, -28%)) scale(1.32);
+}
+
+/* a, c, d, e (the four full-height tiles) lift a further 180px on top of the
+   above — 330px total — so they need a bigger uniform scale to keep the
+   photo covering the tile through that extra travel. Gated to the width the
+   5-column grid needs (1100px, matching the layout's own breakpoint below);
+   below that these tiles are no taller than the rest of the grid, and a flat
+   330px would massively overshoot a ~166px tile.
+
+   The -330px itself still needs the same max()-with-percentage safety net as
+   the shared rule above: these tiles run the full gallery height, which
+   varies with viewport height, and a flat px lift on a shorter screen can
+   travel further than the 1.62 scale has extra image to cover — leaving a
+   gap of bare tile background beneath the photo. -58% keeps the lift inside
+   what 1.62 can always cover (0.62 of the tile's own height, unscaled) with
+   a small margin, the same way 1.62 itself was kept just past 1.6. */
+@media (min-width: 1100px) {
+  .worn-tile--a:hover .worn-tile-img,
+  .worn-tile--c:hover .worn-tile-img,
+  .worn-tile--d:hover .worn-tile-img,
+  .worn-tile--e:hover .worn-tile-img {
+    transform: translateY(max(-330px, -58%)) scale(1.62);
+  }
+}
+
+/* Per-photo framing. Each tile crops its source at the sides, so --frame-x
+   decides which slice survives — centred, several of these shots lose a shoe
+   off one edge. Values are set from where the shoes actually sit in each
+   frame; --focus-x is that same shoe position translated into the cropped
+   view, and anchors the hover so the lift does not drift the shoe sideways
+   out of shot. Nudge --frame-x to re-aim a crop, --focus-x to re-anchor it. */
+.worn-tile--a { --frame-x: 41%; --focus-x: 50%; } /* 2.png */
+.worn-tile--b { --frame-x: 50%; --focus-x: 35%; } /* 1.png */
+.worn-tile--c { --frame-x: 34%; --focus-x: 42%; } /* 3.png */
+.worn-tile--d { --frame-x: 58%; --focus-x: 57%; } /* 4.png */
+.worn-tile--e { --frame-x: 78%; --focus-x: 69%; } /* 6.png */
+.worn-tile--f { --frame-x: 68%; --focus-x: 55%; } /* 5.png */
+
+.worn-gallery .worn-tile:hover {
+  border-color: var(--accent-line-strong);
+}
+
+/* Track re-weighting, one rule per tile. Each expands the column(s) and row(s)
+   its area occupies; the remaining tracks give up the difference so the grid's
+   overall footprint never changes — columns always total 4fr, rows 2fr. The
+   full-height tiles (a, d) already own both rows, so only their column moves. */
+.worn-gallery:has(.worn-tile--a:hover) {
+  grid-template-columns: 1.8fr 0.8fr 0.8fr 0.8fr 0.8fr;
+}
+
+.worn-gallery:has(.worn-tile--b:hover) {
+  grid-template-columns: 0.8fr 1.8fr 0.8fr 0.8fr 0.8fr;
+  grid-template-rows: 1.4fr 0.6fr;
+}
+
+.worn-gallery:has(.worn-tile--c:hover) {
+  grid-template-columns: 0.8fr 0.8fr 1.8fr 0.8fr 0.8fr;
+}
+
+.worn-gallery:has(.worn-tile--d:hover) {
+  grid-template-columns: 0.8fr 0.8fr 0.8fr 1.8fr 0.8fr;
+}
+
+.worn-gallery:has(.worn-tile--e:hover) {
+  grid-template-columns: 0.8fr 0.8fr 0.8fr 0.8fr 1.8fr;
+}
+
+.worn-gallery:has(.worn-tile--f:hover) {
+  grid-template-columns: 0.8fr 1.8fr 0.8fr 0.8fr 0.8fr;
+  grid-template-rows: 0.6fr 1.4fr;
+}
+
+/* Without :has() the tracks can't respond to a child, so fall back to a plain
+   lift — the gallery still reads, it just doesn't re-flow. */
+@supports not selector(:has(*)) {
+  .worn-tile:hover {
+    transform: scale(1.03);
+    z-index: 2;
+  }
+}
+
+/* Locked to exactly one viewport where the 4-track mosaic lives, so the
+   section reads as a single full-screen panel. */
+@media (min-width: 1100px) {
+  .worn-section {
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 1099px) {
+  /* Not enough width for four tracks. Two columns over five rows, keeping a
+     and h as the full-width accents so the bento rhythm survives. Rows stay
+     in fr so the mosaic still fills the viewport rather than running past it.
+     The hover re-flow is dropped — on touch there is no hover to drive it. */
+  /* Six tiles fold into two columns over three rows, which keeps the whole
+     section inside one viewport on a phone. minmax() floors each row so a
+     short screen lets the section scroll rather than flattening the tiles. */
+  .worn-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, minmax(140px, 1fr));
+    grid-template-areas:
+      "a b"
+      "c d"
+      "e f";
+  }
+
+  /* These cells are near-square, so the portrait sources lose height rather
+     than width here — the side framing above stops applying and the shoe can
+     drop out the bottom instead. Re-centre horizontally and bias down. */
+  .worn-tile--portrait {
+    --frame-x: 50%;
+    --frame-y: 80%; /* 68% still clipped the sole on three of the four */
+  }
+}
+
+@media (max-width: 640px) {
+  .worn-title {
+    letter-spacing: -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worn-gallery,
+  .worn-tile,
+  .worn-tile-img {
+    transition: none;
+  }
+
+  /* No cascade — show the grid as-is. */
+  .worn-gallery.js-cascade .worn-tile {
+    opacity: 1;
+    transform: none;
+  }
+
+  .worn-tile:hover .worn-tile-img {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Section 5 — Reserve (size picker + order rail)
+
+   Sits above .product-viewer (z-index 5) on its own opaque background so the
+   fixed shoe never shows through the panel.
+   ========================================================================== */
+.reserve-section {
+  position: relative;
+  z-index: 30;
+  box-sizing: border-box;
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 12vh, 120px) clamp(16px, 3.3vw, 48px);
+}
+
+/* One card rather than two, split by a hairline — the price is a continuation
+   of the size choice, not a separate panel to weigh against it. */
+.reserve-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(17, 17, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+/* The grid row stretches .reserve-main to match .reserve-rail's full height
+   (the rail has more content: price, CTA, perks, fine print). Left as a
+   plain block, the title-through-ruler group would just sit at the top of
+   that tall cell, stranding empty space below it — centering it vertically
+   is what actually fixes that, not extra margin on the content itself. */
+.reserve-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 4vw, 56px);
+}
+
+.reserve-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+}
+
+.reserve-sub {
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   color: var(--color-text-muted);
-  max-width: 52ch;
+  margin-bottom: clamp(28px, 4vh, 44px);
 }
 
-.build-grid {
+/* auto-fit rather than a fixed 7 columns: the run of sizes reflows to two
+   rows on narrow screens without the chips ever squashing below tap size. */
+.size-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 64px;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vh, 40px);
 }
 
-.build-card {
-  background: rgba(17, 17, 22, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 32px 28px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.size-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  min-height: 64px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--color-text-main);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+              color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.build-card:hover {
-  border-color: rgba(255, 85, 0, 0.35);
-  transform: translateY(-4px);
+.size-chip:hover:not(:disabled):not(.is-selected) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--accent-line-strong);
+  transform: translateY(-2px);
 }
 
-.build-card-metric {
+.size-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Selected chip carries the accent fill, same orange-on-near-black pairing as
+   every primary action on the page. */
+.size-chip.is-selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #0E121A;
+  box-shadow: var(--accent-glow-md);
+}
+
+/* Sold out — dimmed and struck through, but kept in place so the size run
+   still reads as continuous. */
+.size-chip--out,
+.size-chip:disabled {
+  background: rgba(255, 255, 255, 0.015);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.22);
+  cursor: not-allowed;
+}
+
+.size-chip--out::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(-24deg);
+}
+
+/* Fit reference — cm ruler + static foot outline. Fills the space the size
+   grid used to leave empty below it. The ruler covers 23–30cm (not a literal
+   0cm start): that's the whole span sizes 6–12 actually occupy, so every
+   pixel of width carries information instead of three quarters of the scale
+   sitting empty before the first size begins. */
+.size-ruler {
+  margin-top: clamp(28px, 4vh, 40px);
+}
+
+.ruler-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ruler-readout-icon {
+  font-size: 17px;
+  color: var(--accent-quiet);
+}
+
+.ruler-readout-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  /* Swaps between the neutral prompt and "Size N → x–y cm" without
+     the row reflowing or the button below it jumping. */
+  transition: color 0.2s ease;
+}
+
+.ruler-readout-text.is-active {
+  color: var(--color-text-main);
+}
+
+.ruler-unit-label {
+  margin-left: auto;
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.ruler-track {
+  position: relative;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.ruler-scale {
+  position: relative;
+  height: 34px;
+}
+
+.ruler-ticks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ruler-baseline,
+.ruler-tick {
+  vector-effect: non-scaling-stroke;
+}
+
+.ruler-baseline {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.ruler-tick--minor {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+
+.ruler-tick--major {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5;
+}
+
+/* Positioned and sized by initSizePicker() in script.js. Starts invisible —
+   width:0 has nothing to show anyway, but fading it in on first selection
+   reads as an answer appearing rather than a bar just being resized. */
+.ruler-highlight {
+  position: absolute;
+  top: 0;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--accent-surface);
+  border-left: 2px solid var(--accent-live);
+  border-right: 2px solid var(--accent-live);
+  opacity: 0;
+  transition: left 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.3s ease;
+}
+
+.ruler-highlight.is-active {
+  opacity: 1;
+}
+
+.ruler-labels {
+  position: relative;
+  height: 16px;
+  margin-top: 6px;
+}
+
+.ruler-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+/* Right rail. The 1px inset border is the panel's internal divider — drawn on
+   the rail rather than as its own element so it collapses automatically when
+   the layout stacks. */
+.reserve-rail {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 4vw, 56px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.reserve-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 26px;
+  border-radius: 999px;
+  background: var(--accent-surface);
+  border: 1px solid var(--accent-line);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.reserve-secure-pill .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--accent-quiet);
+}
+
+.reserve-price {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: 48px;
+  font-size: clamp(40px, 4.2vw, 56px);
   line-height: 1;
   letter-spacing: -2px;
   color: var(--color-text-main);
-  margin-bottom: 16px;
-}
-
-.build-card-metric span {
-  font-size: 20px;
-  letter-spacing: -0.5px;
-  color: var(--color-primary);
-  margin-left: 2px;
-}
-
-.build-card-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
   margin-bottom: 10px;
 }
 
-.build-card-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 13.5px;
-  line-height: 1.55;
+.reserve-price-meta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 26px;
+}
+
+/* Same fill, radius and lift as .stock-widget-btn in the hero — one primary
+   action treatment across the page. */
+.reserve-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--color-primary);
+  color: #0E121A;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: var(--accent-glow-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease, color 0.25s ease;
+}
+
+.reserve-cta:hover:not(:disabled) {
+  background-color: var(--accent-action-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--accent-glow-lg);
+}
+
+.reserve-cta:hover:not(:disabled) .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.reserve-cta .material-symbols-outlined {
+  font-size: 20px;
+  transition: transform 0.25s ease;
+}
+
+/* Disabled reads as an unlit version of the same button, not a different
+   control — the label alone tells you what unlocks it. */
+.reserve-cta:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.reserve-perks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reserve-perks li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.35;
   color: var(--color-text-muted);
 }
 
-.build-cta-row {
+.reserve-perks .material-symbols-outlined {
+  font-size: 21px;
+  color: var(--accent-quiet);
+  flex: 0 0 auto;
+}
+
+/* Pushed to the rail's bottom edge so the fine print aligns with the end of
+   the picker column however tall the panel gets. */
+.reserve-fineprint {
+  margin-top: auto;
+  padding-top: 30px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.reserve-fineprint p {
+  margin: 0;
+}
+
+/* Confirmation lines get a green check rather than the orange accent — green
+   reads as "verified/safe" and stays distinct from the orange used for the
+   brand's own actions and live values elsewhere on the page. */
+.reserve-fineprint-item {
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 56px;
+  gap: 8px;
+  margin-top: 6px !important;
 }
 
-.build-cta {
-  background-color: #FF5500; /* matches the nav Reserve action */
-  color: #0b0e14;
-  font-family: 'Outfit', sans-serif;
+.reserve-fineprint-item .material-symbols-outlined {
+  font-size: 16px;
+  color: #22C55E;
+  flex: 0 0 auto;
+}
+
+.reserve-fineprint-title {
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 15px 34px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 16px rgba(255, 85, 0,0.2);
+  color: var(--color-text-main);
+  margin-bottom: 6px !important;
 }
 
-.build-cta:hover {
-  background-color: #FF7A2E;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(255, 85, 0,0.4);
-}
-
-.build-cta-note {
-  font-family: 'Consolas', 'Roboto Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.8px;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-@media (max-width: 992px) {
-  .build-section {
-    padding: 90px 24px;
-  }
-  .build-grid {
+/* Below the split, the rail stacks under the picker and its divider moves to
+   the top edge. */
+@media (max-width: 900px) {
+  .reserve-panel {
     grid-template-columns: 1fr;
-    margin-top: 44px;
+  }
+  .reserve-rail {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .reserve-fineprint {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .reserve-perks {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .size-chip,
+  .reserve-cta {
+    transition: none;
+  }
+  .size-chip:hover:not(:disabled):not(.is-selected),
+  .reserve-cta:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Section 6 — FAQ (sticky heading + accordion)
+
+   Same opaque-background / z-index 30 recipe as the other post-hero sections
+   so the fixed product viewer never shows through.
+   ========================================================================== */
+.faq-section {
+  position: relative;
+  z-index: 30;
+  box-sizing: border-box;
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(72px, 12vh, 130px) clamp(16px, 3.3vw, 48px);
+}
+
+.faq-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Pins while the answer list scrolls past, the same relationship the friction
+   section uses. --faq-nav matches .friction-section's --friction-nav so both
+   sticky headings clear the fixed header by the same amount. */
+.faq-left-sticky {
+  --faq-nav: 65px;
+  position: sticky;
+  top: calc(var(--faq-nav) + 40px);
+}
+
+/* Matches the other section eyebrows exactly — muted sand, not full orange. */
+.faq-eyebrow {
+  font-family: 'Consolas', 'Roboto Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-label);
+  margin-bottom: 20px;
+}
+
+.faq-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: var(--color-text-main);
+  margin-bottom: clamp(18px, 2.4vh, 28px);
+}
+
+.faq-help {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.faq-help-link {
+  color: var(--color-text-main);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 1px;
+  /* Long address — let it break rather than push the column wide. */
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-help-link:hover,
+.faq-a-link:hover {
+  color: var(--accent-live);
+  border-color: var(--accent-live);
+}
+
+/* Hairline between items, matching the dividers used elsewhere. The last
+   item keeps its rule so the list closes off cleanly against the section. */
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* The <h3> is structural only — all visual weight lives on the button. */
+.faq-q-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.faq-q {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color 0.25s ease;
+}
+
+.faq-q:hover {
+  color: var(--accent-live);
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--accent-action);
+  outline-offset: -2px;
+}
+
+.faq-icon {
+  flex: 0 0 auto;
+  font-size: 22px;
+  color: var(--accent-quiet);
+  /* Nudged down so the chevron optically centres on the first line of a
+     question that wraps to two, rather than floating above it. */
+  margin-top: 1px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(180deg);
+  color: var(--accent-live);
+}
+
+/* Collapsed via grid-template-rows rather than max-height: 0fr→1fr animates
+   to the panel's real height whatever that is, so a long answer is never
+   clipped and no magic pixel number has to be maintained per item. */
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.is-open .faq-a {
+  grid-template-rows: 1fr;
+}
+
+/* The 0fr row only collapses if its child actually clips its overflow. */
+.faq-a-inner {
+  overflow: hidden;
+}
+
+.faq-a-inner p {
+  padding: 0 56px 26px 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 62ch;
+}
+
+.faq-a-link {
+  color: var(--color-text-main);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (max-width: 900px) {
+  .faq-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  /* No second column to scroll past, so pinning would just hold the heading
+     over its own list. */
+  .faq-left-sticky {
+    position: static;
+  }
+  .faq-a-inner p {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a,
+  .faq-icon,
+  .faq-q {
+    transition: none;
   }
 }
 
